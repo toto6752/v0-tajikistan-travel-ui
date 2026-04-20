@@ -19,9 +19,10 @@ interface SearchParams {
 interface HeroSectionProps {
   searchParams: SearchParams
   setSearchParams: (params: SearchParams) => void
+  onSearch: () => void
 }
 
-export function HeroSection({ searchParams, setSearchParams }: HeroSectionProps) {
+export function HeroSection({ searchParams, setSearchParams, onSearch }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden">
       {/* Background Image */}
@@ -118,7 +119,10 @@ export function HeroSection({ searchParams, setSearchParams }: HeroSectionProps)
 
               {/* Search Button */}
               <div className="flex items-end">
-                <Button className="w-full h-10 bg-primary hover:bg-primary/90 text-primary-foreground">
+                <Button 
+                  onClick={onSearch}
+                  className="w-full h-10 bg-primary hover:bg-primary/90 text-primary-foreground"
+                >
                   <Search className="mr-2 h-4 w-4" />
                   Search
                 </Button>
