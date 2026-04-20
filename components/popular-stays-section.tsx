@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Heart, Star, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -8,120 +9,124 @@ import { cn } from "@/lib/utils"
 const properties = [
   {
     id: 1,
-    name: "Mountain View Guesthouse",
-    location: "Dushanbe, Tajikistan",
-    images: [
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80",
-      "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80",
-    ],
-    price: 45,
-    rating: 4.92,
-    reviews: 128,
+    name: "Serena Guesthouse with Garden",
+    location: "Dushanbe",
+    images: ["/images/property-1.jpg"],
+    price: 58,
+    rating: 4.89,
+    reviews: 147,
     type: "Entire guesthouse",
+    host: "Superhost",
   },
   {
     id: 2,
-    name: "Traditional Pamiri Home",
-    location: "Khorog, Pamir",
-    images: [
-      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80",
-      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80",
-    ],
-    price: 35,
-    rating: 4.87,
-    reviews: 94,
-    type: "Homestay",
+    name: "Authentic Pamiri Homestay",
+    location: "Pamir",
+    images: ["/images/property-2.jpg"],
+    price: 32,
+    rating: 4.96,
+    reviews: 83,
+    type: "Private room in homestay",
+    host: "Superhost",
   },
   {
     id: 3,
-    name: "Silk Road Boutique Hotel",
-    location: "Khujand, Tajikistan",
-    images: [
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80",
-      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80",
-    ],
-    price: 78,
-    rating: 4.95,
-    reviews: 212,
+    name: "Silk Road Boutique Suite",
+    location: "Khujand",
+    images: ["/images/property-3.jpg"],
+    price: 95,
+    rating: 4.78,
+    reviews: 264,
     type: "Hotel room",
+    host: null,
   },
   {
     id: 4,
-    name: "Yurt Camp Experience",
-    location: "Iskanderkul Lake",
-    images: [
-      "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=600&q=80",
-      "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&q=80",
-    ],
-    price: 28,
-    rating: 4.78,
-    reviews: 67,
-    type: "Yurt camp",
+    name: "Lakeside Yurt at Iskanderkul",
+    location: "Pamir",
+    images: ["/images/property-4.jpg"],
+    price: 45,
+    rating: 4.92,
+    reviews: 56,
+    type: "Yurt",
+    host: "Superhost",
   },
   {
     id: 5,
-    name: "Modern City Apartment",
-    location: "Dushanbe Center",
-    images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80",
-    ],
-    price: 52,
-    rating: 4.89,
-    reviews: 156,
+    name: "Modern Loft in City Center",
+    location: "Dushanbe",
+    images: ["/images/property-5.jpg"],
+    price: 72,
+    rating: 4.85,
+    reviews: 198,
     type: "Entire apartment",
+    host: null,
   },
   {
     id: 6,
-    name: "Historic Caravanserai Stay",
-    location: "Penjikent, Tajikistan",
-    images: [
-      "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80",
-      "https://images.unsplash.com/photo-1596436889106-be35e843f974?w=600&q=80",
-    ],
-    price: 42,
-    rating: 4.91,
-    reviews: 89,
-    type: "Historic building",
+    name: "Cozy Mountain Lodge Retreat",
+    location: "Khujand",
+    images: ["/images/property-6.jpg"],
+    price: 67,
+    rating: 4.94,
+    reviews: 112,
+    type: "Entire cabin",
+    host: "Superhost",
   },
 ]
 
-function PropertyCard({ property }: { property: typeof properties[0] }) {
+function PropertyCard({ property }: { property: (typeof properties)[0] }) {
   const [isFavorite, setIsFavorite] = useState(false)
   const [currentImage, setCurrentImage] = useState(0)
 
   const nextImage = (e: React.MouseEvent) => {
+    e.preventDefault()
     e.stopPropagation()
     setCurrentImage((prev) => (prev + 1) % property.images.length)
   }
 
   const prevImage = (e: React.MouseEvent) => {
+    e.preventDefault()
     e.stopPropagation()
     setCurrentImage((prev) => (prev - 1 + property.images.length) % property.images.length)
   }
 
   return (
-    <div className="group cursor-pointer">
+    <Link
+      href={`/property/${property.id}`}
+      className="group block"
+    >
       {/* Image Container */}
-      <div className="relative aspect-square overflow-hidden rounded-xl">
+      <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
         <img
           src={property.images[currentImage]}
           alt={property.name}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        
+
+        {/* Guest Favorite Badge */}
+        {property.host === "Superhost" && (
+          <div className="absolute left-3 top-3 rounded-full bg-card px-3 py-1 text-xs font-medium text-foreground shadow-sm">
+            Guest favorite
+          </div>
+        )}
+
         {/* Favorite Button */}
         <button
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
             setIsFavorite(!isFavorite)
           }}
-          className="absolute right-3 top-3 p-2 rounded-full bg-card/20 backdrop-blur-sm hover:bg-card/40 transition-colors"
+          className="absolute right-3 top-3 rounded-full p-2 transition-transform hover:scale-110"
+          aria-label={isFavorite ? "Remove from wishlist" : "Add to wishlist"}
         >
           <Heart
             className={cn(
-              "h-5 w-5 transition-colors",
-              isFavorite ? "fill-primary text-primary" : "text-card"
+              "h-6 w-6 drop-shadow-md transition-colors",
+              isFavorite
+                ? "fill-primary text-primary"
+                : "fill-foreground/30 text-card stroke-[1.5]"
             )}
           />
         </button>
@@ -131,13 +136,15 @@ function PropertyCard({ property }: { property: typeof properties[0] }) {
           <>
             <button
               onClick={prevImage}
-              className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-card/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-card"
+              className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 opacity-0 shadow-md transition-all hover:scale-105 hover:bg-card group-hover:opacity-100"
+              aria-label="Previous image"
             >
               <ChevronLeft className="h-4 w-4 text-foreground" />
             </button>
             <button
               onClick={nextImage}
-              className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-card/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-card"
+              className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 opacity-0 shadow-md transition-all hover:scale-105 hover:bg-card group-hover:opacity-100"
+              aria-label="Next image"
             >
               <ChevronRight className="h-4 w-4 text-foreground" />
             </button>
@@ -146,7 +153,7 @@ function PropertyCard({ property }: { property: typeof properties[0] }) {
 
         {/* Image Dots */}
         {property.images.length > 1 && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
             {property.images.map((_, idx) => (
               <div
                 key={idx}
@@ -162,46 +169,52 @@ function PropertyCard({ property }: { property: typeof properties[0] }) {
 
       {/* Content */}
       <div className="mt-3">
-        <div className="flex items-start justify-between">
-          <h3 className="font-medium text-foreground line-clamp-1">{property.name}</h3>
-          <div className="flex items-center gap-1 shrink-0 ml-2">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-medium text-foreground line-clamp-1">
+            {property.location}, Tajikistan
+          </h3>
+          <div className="flex shrink-0 items-center gap-1">
             <Star className="h-4 w-4 fill-foreground text-foreground" />
-            <span className="text-sm font-medium text-foreground">{property.rating}</span>
-            <span className="text-sm text-muted-foreground">({property.reviews})</span>
+            <span className="text-sm font-medium text-foreground">
+              {property.rating.toFixed(2)}
+            </span>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground mt-0.5">{property.location}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground line-clamp-1">
+          {property.name}
+        </p>
         <p className="text-sm text-muted-foreground">{property.type}</p>
-        <p className="mt-2">
+        <p className="mt-1.5">
           <span className="font-semibold text-foreground">${property.price}</span>
-          <span className="text-muted-foreground"> / night</span>
+          <span className="text-foreground"> night</span>
         </p>
       </div>
-    </div>
+    </Link>
   )
 }
 
 export function PopularStaysSection() {
   return (
-    <section className="py-16 sm:py-24 bg-secondary/50">
+    <section className="bg-background py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+        <div className="mb-8">
+          <h2 className="text-2xl font-semibold text-foreground">
             Popular stays in Tajikistan
           </h2>
-          <p className="mt-2 text-muted-foreground">
-            Hand-picked properties loved by travelers
-          </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {properties.map((property) => (
             <PropertyCard key={property.id} property={property} />
           ))}
         </div>
 
         <div className="mt-12 text-center">
-          <Button variant="outline" size="lg" className="rounded-lg border-foreground text-foreground hover:bg-foreground hover:text-card">
+          <Button
+            variant="outline"
+            size="lg"
+            className="rounded-lg border-foreground px-6 text-foreground hover:bg-foreground hover:text-background"
+          >
             Show all stays
           </Button>
         </div>
