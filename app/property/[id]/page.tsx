@@ -87,9 +87,8 @@ export default function PropertyPage({
     setCurrentImage((prev) => (prev - 1 + property.images.length) % property.images.length)
   }
 
-  const whatsappUrl = `https://wa.me/${property.hostPhone.replace(/\+/g, "")}?text=${encodeURIComponent(
-    `Hello ${property.hostName}! I'm interested in booking "${property.name}" on Safarify. Is it available?`
-  )}`
+  const whatsappMessage = `Hello, I want to book this property in Tajikistan: "${property.name}" in ${property.location}. Is it available?`
+  const whatsappUrl = `https://wa.me/${property.hostPhone.replace(/\+/g, "")}?text=${encodeURIComponent(whatsappMessage)}`
 
   return (
     <div className="min-h-screen bg-background">
@@ -295,11 +294,11 @@ export default function PropertyPage({
                 <div className="space-y-3">
                   <Button
                     asChild
-                    className="w-full gap-2 bg-[#25D366] text-white hover:bg-[#128C7E]"
+                    className="w-full gap-3 bg-[#25D366] py-6 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02] hover:bg-[#128C7E] hover:shadow-xl"
                     size="lg"
                   >
                     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="h-5 w-5" />
+                      <MessageCircle className="h-6 w-6" />
                       Contact owner on WhatsApp
                     </a>
                   </Button>
@@ -324,6 +323,29 @@ export default function PropertyPage({
           </div>
         </div>
       </main>
+
+      {/* Mobile Sticky WhatsApp Button */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-card p-4 lg:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-lg font-semibold text-foreground">${property.price} <span className="text-sm font-normal text-muted-foreground">night</span></p>
+            <div className="flex items-center gap-1 text-sm text-muted-foreground">
+              <Star className="h-3.5 w-3.5 fill-foreground text-foreground" />
+              <span>{property.rating.toFixed(2)}</span>
+            </div>
+          </div>
+          <Button
+            asChild
+            className="gap-2 bg-[#25D366] px-6 text-white shadow-lg hover:bg-[#128C7E]"
+            size="lg"
+          >
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-5 w-5" />
+              WhatsApp
+            </a>
+          </Button>
+        </div>
+      </div>
 
       {/* AI Chat Panel */}
       {showAIChat && (
