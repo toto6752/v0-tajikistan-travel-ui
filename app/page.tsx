@@ -8,6 +8,9 @@ import { PopularStaysSection } from "@/components/popular-stays-section"
 import { SearchResultsSection } from "@/components/search-results-section"
 import { Footer } from "@/components/footer"
 import { AiAssistantButton } from "@/components/ai-assistant-button"
+import { StatsSection } from "@/components/stats-section"
+import { WhyChooseSection } from "@/components/why-choose-section"
+import { ReviewsSection } from "@/components/reviews-section"
 
 export default function Home() {
   const [searchParams, setSearchParams] = useState({
@@ -65,8 +68,11 @@ export default function Home() {
           </div>
         ) : (
           <>
+            <StatsSection />
             <CitiesSection />
             <PopularStaysSection />
+            <WhyChooseSection />
+            <ReviewsSection />
           </>
         )}
       </main>
