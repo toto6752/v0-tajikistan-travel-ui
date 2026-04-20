@@ -5,75 +5,7 @@ import Link from "next/link"
 import { Heart, Star, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-
-const properties = [
-  {
-    id: 1,
-    name: "Serena Guesthouse with Garden",
-    location: "Dushanbe",
-    images: ["/images/property-1.jpg"],
-    price: 58,
-    rating: 4.89,
-    reviews: 147,
-    type: "Entire guesthouse",
-    host: "Superhost",
-  },
-  {
-    id: 2,
-    name: "Authentic Pamiri Homestay",
-    location: "Pamir",
-    images: ["/images/property-2.jpg"],
-    price: 32,
-    rating: 4.96,
-    reviews: 83,
-    type: "Private room in homestay",
-    host: "Superhost",
-  },
-  {
-    id: 3,
-    name: "Silk Road Boutique Suite",
-    location: "Khujand",
-    images: ["/images/property-3.jpg"],
-    price: 95,
-    rating: 4.78,
-    reviews: 264,
-    type: "Hotel room",
-    host: null,
-  },
-  {
-    id: 4,
-    name: "Lakeside Yurt at Iskanderkul",
-    location: "Pamir",
-    images: ["/images/property-4.jpg"],
-    price: 45,
-    rating: 4.92,
-    reviews: 56,
-    type: "Yurt",
-    host: "Superhost",
-  },
-  {
-    id: 5,
-    name: "Modern Loft in City Center",
-    location: "Dushanbe",
-    images: ["/images/property-5.jpg"],
-    price: 72,
-    rating: 4.85,
-    reviews: 198,
-    type: "Entire apartment",
-    host: null,
-  },
-  {
-    id: 6,
-    name: "Cozy Mountain Lodge Retreat",
-    location: "Khujand",
-    images: ["/images/property-6.jpg"],
-    price: 67,
-    rating: 4.94,
-    reviews: 112,
-    type: "Entire cabin",
-    host: "Superhost",
-  },
-]
+import { properties } from "@/lib/properties"
 
 function PropertyCard({ property }: { property: (typeof properties)[0] }) {
   const [isFavorite, setIsFavorite] = useState(false)
